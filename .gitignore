@@ -174,3 +174,15 @@
 *.lz
 *.lzma
 *.iso
+
+# Project specific
+models/*.zip
+models/*.pt
+models/*.pth
+!models/.gitkeep
+wandb/
+data/google_cloud_trace/*.csv
+data/google_cloud_trace/*.json
+!data/.gitkeep
+reports/*.pdf
+reports/*.html

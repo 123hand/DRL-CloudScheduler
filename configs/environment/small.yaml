@@ -1,0 +1,88 @@
+# 小规模测试环境配置
+
+cluster:
+  num_cpu_nodes: 5
+  num_gpu_nodes: 2
+  num_fpga_nodes: 1
+
+  cpu_node:
+    cpu_cores: 16
+    memory_gb: 64
+    power_idle_w: 100
+    power_max_w: 400
+
+  gpu_node:
+    cpu_cores: 8
+    gpu_count: 2
+    memory_gb: 128
+    power_idle_w: 150
+    power_max_w: 800
+
+  fpga_node:
+    cpu_cores: 4
+    fpga_count: 1
+    memory_gb: 32
+    power_idle_w: 50
+    power_max_w: 200
+
+  network:
+    intra_rack_latency_ms: 0.5
+    inter_rack_latency_ms: 2.0
+    bandwidth_gbps: 25
+
+workload:
+  type: "synthetic"
+  arrival_rate: 5
+  duration_range: [30, 1800]
+
+  task_types:
+    cpu_intensive:
+      ratio: 0.5
+      cpu_range: [2, 8]
+      gpu_requirement: 0
+      fpga_requirement: 0
+      memory_range: [2, 16]
+
+    gpu_intensive:
+      ratio: 0.3
+      cpu_range: [1, 4]
+      gpu_range: [1, 2]
+      fpga_requirement: 0
+      memory_range: [4, 32]
+
+    fpga_intensive:
+      ratio: 0.2
+      cpu_range: [1, 2]
+      gpu_requirement: 0
+      fpga_range: [1, 1]
+      memory_range: [1, 8]
+
+  priority_distribution:
+    high: 0.2
+    medium: 0.5
+    low: 0.3
+
+  sla:
+    deadline_factor: 2.0
+    violation_penalty: 10.0
+
+simulation:
+  time_limit: 3600
+  decision_interval: 1.0
+  seed: 42
+  render_mode: null
+
+observation:
+  max_queue_size: 20
+  history_window: 5
+  use_action_mask: true
+
+reward:
+  weights:
+    throughput: 1.0
+    utilization: 0.5
+    sla: 2.0
+    energy: -0.1
+    imbalance: -0.2
+  normalize: true
+  clip_range: [-10.0, 10.0]

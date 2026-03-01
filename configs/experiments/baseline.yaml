@@ -1,0 +1,79 @@
+# 实验配置 - 基线对比实验
+
+experiment:
+  name: "baseline_comparison"
+  description: "PPO vs 传统算法 vs 其他DRL方法"
+
+# 环境配置
+environment:
+  config: "default"
+  seed: 42
+
+# 算法配置
+algorithms:
+  # 主要算法
+  ppo:
+    enabled: true
+    config: "ppo"
+    train_steps: 1000000
+
+  # 对比DRL算法
+  dqn:
+    enabled: true
+    config: "dqn"
+    train_steps: 1000000
+
+  a3c:
+    enabled: false
+    config: "a3c"
+    train_steps: 1000000
+
+  # 传统基线算法
+  first_fit:
+    enabled: true
+
+  best_fit:
+    enabled: true
+
+  genetic:
+    enabled: true
+    population_size: 50
+    generations: 100
+
+# 测试场景
+test_scenarios:
+  - name: "low_load"
+    workload_factor: 0.5
+    num_episodes: 20
+
+  - name: "medium_load"
+    workload_factor: 1.0
+    num_episodes: 20
+
+  - name: "high_load"
+    workload_factor: 1.5
+    num_episodes: 20
+
+  - name: "burst"
+    workload_factor: 1.0
+    burst_enabled: true
+    num_episodes: 20
+
+# 评估指标
+metrics:
+  - "avg_cpu_utilization"
+  - "avg_gpu_utilization"
+  - "avg_fpga_utilization"
+  - "sla_violation_rate"
+  - "avg_wait_time"
+  - "total_energy"
+  - "throughput"
+  - "resource_fragmentation"
+
+# 输出配置
+output:
+  results_dir: "reports/baseline_comparison"
+  save_models: true
+  save_logs: true
+  generate_report: true
+  report_format: "pdf"

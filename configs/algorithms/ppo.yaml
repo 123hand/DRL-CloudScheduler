@@ -1,0 +1,139 @@
+# PPO算法配置
+
+algorithm: "PPO"
+
+# 网络结构配置
+network:
+  # 编码器配置
+  encoder:
+    type: "mlp"  # mlp, gnn, transformer
+    hidden_sizes: [128, 128]
+    activation: "relu"
+    use_layer_norm: false
+
+  # 策略网络头
+  policy_head:
+    hidden_sizes: [64]
+    activation: "relu"
+
+  # 价值网络头
+  value_head:
+    hidden_sizes: [64]
+    activation: "relu"
+
+# 训练配置
+training:
+  # 总训练步数
+  total_timesteps: 1000000
+
+  # 学习率
+  learning_rate: 3.0e-4
+
+  # 学习率调度: constant, linear, cosine
+  lr_schedule: "linear"
+
+  # PPO特定参数
+  n_steps: 2048          # 每次更新收集的步数
+  batch_size: 64         # 批大小
+  n_epochs: 10           # 每次更新的epoch数
+
+  # 折扣因子
+  gamma: 0.99
+
+  # GAE参数
+  gae_lambda: 0.95
+
+  # PPO裁剪参数
+  clip_range: 0.2
+
+  # 熵系数 (鼓励探索)
+  ent_coef: 0.01
+
+  # 价值函数系数
+  vf_coef: 0.5
+
+  # 最大梯度范数
+  max_grad_norm: 0.5
+
+  # 是否使用GAE
+  use_gae: true
+
+# 奖励塑形配置
+reward_shaping:
+  enabled: true
+
+  # 势函数配置
+  potential_based: true
+
+  # 奖励缩放
+  scale: 1.0
+
+# 课程学习配置
+curriculum:
+  enabled: true
+
+  # 课程阶段
+  stages:
+    - workload_factor: 0.5   # 工作负载为正常的50%
+      duration: 100000       # 持续步数
+    - workload_factor: 0.75
+      duration: 200000
+    - workload_factor: 1.0
+      duration: 700000
+
+  # 自动进阶
+  auto_advance: true
+  advance_threshold: 0.8  # 性能达到阈值后进阶
+
+# 探索配置
+exploration:
+  # 初始熵系数
+  initial_ent_coef: 0.1
+
+  # 最终熵系数
+  final_ent_coef: 0.001
+
+  # 衰减步数
+  decay_steps: 500000
+
+# 评估配置
+evaluation:
+  # 评估频率 (步数)
+  eval_freq: 10000
+
+  # 评估回合数
+  n_eval_episodes: 10
+
+  # 是否使用确定性策略
+  deterministic: true
+
+  # 最佳模型保存
+  save_best: true
+  best_model_path: "models/ppo_best.zip"
+
+# 日志配置
+logging:
+  # 日志目录
+  log_dir: "logs/ppo"
+
+  # TensorBoard
+  use_tensorboard: true
+
+  # Weights & Biases
+  use_wandb: false
+  wandb_project: "drl-cloudscheduler"
+  wandb_entity: null
+
+  # 日志频率
+  log_frequency: 100
+
+# 检查点配置
+checkpoint:
+  # 保存频率
+  save_freq: 50000
+
+  # 保存路径
+  save_path: "models/checkpoints"
+
+  # 保留数量
+  keep_n_checkpoints: 5
